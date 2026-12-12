@@ -1,0 +1,16 @@
+name: Android Build
+on:
+push:
+​jobs:
+build:
+runs-in: ubuntu-latest
+steps:
+- name: Checkout
+uses: actions/checkout@v3
+- name: Set up JDK
+uses: actions/setup-java@v3
+with:
+distribution: 'temurin'
+java-version: '17'
+- name: Build with Gradle
+run: ./gradlew assembleDebug
